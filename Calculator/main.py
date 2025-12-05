@@ -1,29 +1,33 @@
-def add(na1, na2):
-    """ This function will return the sum of two numbers """
-    return na1 + na2
+def add(a, b):
+    """Return the sum of two numbers."""
+    return a + b
 
 
-def exponent(ne1, ne2):
-    """This function will return the power of two numbers"""
-    return ne1**ne2
-
-def nth_root(nr1, n):
-    """Getting the nth root of nr1"""
-    return nr1**(1/n)
-
-def subtract(ns1, ns2):
-    """ This function will return the difference of two numbers """
-    return ns1 - ns2
+def exponent(a, b):
+    """Return a raised to the power of b."""
+    return a ** b
 
 
-def multiply(nm1, nm2):
-    """ This function will return the product of two numbers """
-    return nm1 * nm2
+def nth_root(value, n):
+    """Return the n-th root of 'value'."""
+    return value ** (1 / n)
 
 
-def divide(nd1, nd2):
-    """ This function will return the ratio of two numbers """
-    return nd1 / nd2
+def subtract(a, b):
+    """Return the difference of two numbers."""
+    return a - b
+
+
+def multiply(a, b):
+    """Return the product of two numbers."""
+    return a * b
+
+
+def divide(a, b):
+    """Return the division result of a by b."""
+    if b == 0:
+        return "Error: Division by zero is not allowed."
+    return a / b
 
 
 operations = {
@@ -37,29 +41,49 @@ operations = {
 
 
 def calculator():
-    """ This function contains the code that will work as you wish to proceed \
-    an operation """
-    num1 = float(input("What's the first number?(to pick √, hold alt + 251 (on numpad)): "))
-    for symbol in operations:
-        print(symbol)
-    should_continue = True
+    """Main calculator function handling user input and operations."""
+    print("Welcome to the Python Calculator!")
 
-    while should_continue:
+    while True:
+        # Get first number safely
+        try:
+            num1 = float(input("Enter the first number: "))
+        except ValueError:
+            print("Invalid input. Please enter a valid number.")
+            continue
+
+        print("\nAvailable operations:")
+        for symbol in operations:
+            print(symbol)
+
         operation_symbol = input("Pick an operation: ")
-        num2 = float(input("What's the next number?: "))
-        calculation_function = operations[operation_symbol]
-        answer = calculation_function(num1, num2)
-        if operation_symbol == "√":
-            print(f"{num2} {operation_symbol} {num1} = {answer}")
-        else:
-            print(f"{num1} {operation_symbol} {num2} = {answer}")
 
-        if input(f"Type 'y' to continue calculating with {answer},\
-             or type 'n' to start a new calculation: ") == "y":
-            num1 = answer
+        if operation_symbol not in operations:
+            print("Invalid operation. Please choose from the list.")
+            continue
+
+        # Get second number safely
+        try:
+            num2 = float(input("Enter the second number: "))
+        except ValueError:
+            print("Invalid input. Please enter a valid number.")
+            continue
+
+        calculation_function = operations[operation_symbol]
+
+        # Correct nth-root result representation
+        if operation_symbol == "√":
+            result = calculation_function(num1, num2)
+            print(f"{num1} √ {num2} = {result}")
         else:
-            should_continue = False
-            calculator()
+            result = calculation_function(num1, num2)
+            print(f"{num1} {operation_symbol} {num2} = {result}")
+
+        # Ask if user wants another calculation
+        again = input("\nPress 'y' to continue or 'n' to exit: ").lower()
+        if again != "y":
+            print("Goodbye!")
+            break
 
 
 calculator()
